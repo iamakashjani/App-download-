@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zapzop — সবার সাথে সংযুক্ত থাকুন</title>
+<meta name="description" content="Zapzop এ পোস্ট করুন, স্টোরি ও রিলস শেয়ার করুন, চ্যাট ও কল করুন, গ্রুপ, পেজ, ইভেন্ট ও মার্কেটপ্লেস ব্যবহার করুন — সব এক অ্যাপে।">
+<meta name="theme-color" content="#22c55e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%2322c55e'/><path d='M56 14 24 56h20l-4 30 36-44H54z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#22c55e; --g-l:#4ade80; --g-d:#15803d; --g-bg:#f0fdf4; --g-2:#dcfce7;
+  --ink:#10201a; --mut:#5b6b63; --line:#e4efe8; --bg:#fff;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Hind Siliguri','Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(1160px,92%);margin:0 auto}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px;border-radius:8px}
+
+/* top notice */
+.notice{background:var(--g-d);color:#fff;font-size:14px;text-align:center;padding:9px 12px}
+.notice a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.4px}
+.logo i{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--g-l),var(--g));display:grid;place-items:center;box-shadow:0 6px 16px rgba(34,197,94,.35)}
+.logo i svg{width:20px;height:20px}
+.links{display:flex;gap:26px;font-weight:500;color:var(--mut);font-size:15.5px}
+.links a:hover{color:var(--g-d)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--g);color:#fff;font-weight:600;font-size:16px;padding:13px 24px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 10px 24px rgba(34,197,94,.35);transition:transform .15s,background .15s,box-shadow .15s}
+.btn:hover{background:#16a34a;transform:translateY(-2px);box-shadow:0 14px 28px rgba(34,197,94,.4)}
+.btn svg{width:20px;height:20px}
+.btn.sm{padding:10px 20px;font-size:15px}
+.btn.ghost{background:#fff;color:var(--g-d);box-shadow:inset 0 0 0 2px var(--g-2)}
+.btn.ghost:hover{background:var(--g-bg)}
+.btn.white{background:#fff;color:var(--g-d);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.btn.white:hover{background:var(--g-bg)}
+
+/* hero */
+.hero{position:relative;padding:70px 0 90px;background:
+  radial-gradient(700px 420px at 85% 10%,rgba(74,222,128,.28),transparent 65%),
+  radial-gradient(560px 380px at 0% 90%,rgba(34,197,94,.14),transparent 65%),var(--g-bg)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--g-2);color:var(--g-d);font-weight:600;font-size:14px;padding:6px 14px 6px 8px;border-radius:999px}
+.pill b{background:var(--g);color:#fff;border-radius:999px;padding:1px 10px;font-size:12.5px}
+h1{font-size:clamp(38px,5.6vw,66px);line-height:1.12;margin:20px 0 18px;letter-spacing:-1px;font-weight:700}
+h1 span{color:var(--g)}
+.lead{font-size:19px;color:var(--mut);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:20px;font-size:14px;color:var(--mut)}
+.meta span{display:flex;align-items:center;gap:6px}
+.meta svg{width:16px;height:16px;color:var(--g)}
+
+/* phone */
+.stage{position:relative;display:grid;place-items:center;min-height:560px}
+.phone{width:288px;height:580px;border-radius:44px;background:#0f1a14;padding:11px;box-shadow:0 40px 80px rgba(21,128,61,.28),0 0 0 2px #1d2d24;position:relative}
+.screen{width:100%;height:100%;border-radius:34px;background:#f4f7f5;overflow:hidden;display:flex;flex-direction:column}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 6px;background:#fff;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;color:var(--g);font-size:18px}
+.sb div{display:flex;gap:8px}.sb div u{width:26px;height:26px;border-radius:50%;background:var(--g-2);display:block}
+.stories{display:flex;gap:9px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line)}
+.st{width:50px;text-align:center;font-size:9px;color:var(--mut)}
+.st i{display:block;width:46px;height:46px;border-radius:50%;border:2.5px solid var(--g);padding:2px;margin:0 auto 2px}
+.st i::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:var(--c)}
+.post{background:#fff;margin-top:8px;padding:11px 12px}
+.ph{display:flex;gap:9px;align-items:center}
+.av{width:32px;height:32px;border-radius:50%;background:var(--c)}
+.ph b{display:block;font-size:12px;line-height:1.2}.ph small{font-size:10px;color:var(--mut)}
+.img{height:150px;border-radius:12px;margin:9px 0 7px;background:linear-gradient(140deg,#86efac,#16a34a 60%,#14532d);position:relative;overflow:hidden}
+.img::before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.22);right:-20px;top:-30px}
+.img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,rgba(0,0,0,.28))}
+.rx{display:flex;justify-content:space-around;font-size:11px;color:var(--mut);border-top:1px solid var(--line);padding-top:7px}
+.tab{margin-top:auto;display:flex;justify-content:space-around;background:#fff;padding:10px 0 14px;border-top:1px solid var(--line)}
+.tab u{width:22px;height:22px;border-radius:7px;background:#d6e2db;display:block}.tab u:first-child{background:var(--g)}
+.chip{position:absolute;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 16px 36px rgba(16,32,26,.14);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.chip i{width:34px;height:34px;border-radius:10px;background:var(--g-2);display:grid;place-items:center;color:var(--g-d)}
+.chip i svg{width:18px;height:18px}
+.chip small{display:block;font-weight:400;color:var(--mut);font-size:11.5px}
+.c1{left:-8px;top:90px}.c2{right:-14px;top:250px}.c3{left:6px;bottom:70px}
+@media (prefers-reduced-motion:no-preference){.chip{animation:fl 6s ease-in-out infinite}.c2{animation-delay:-2s}.c3{animation-delay:-4s}}
+@keyframes fl{50%{transform:translateY(-10px)}}
+
+/* stats */
+.stats{padding:34px 0;border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stats b{font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;color:var(--g-d);display:block;line-height:1.2}
+.stats span{color:var(--mut);font-size:15px}
+
+/* sections */
+section{padding:90px 0}
+.head{max-width:680px;margin:0 auto 54px;text-align:center}
+.head h2{font-size:clamp(30px,4vw,44px);line-height:1.2;letter-spacing:-.6px;margin-bottom:12px}
+.head p{color:var(--mut);font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.card:hover{border-color:var(--g-l);box-shadow:0 18px 40px rgba(34,197,94,.14);transform:translateY(-3px)}
+.ic{width:52px;height:52px;border-radius:15px;background:var(--g-2);color:var(--g-d);display:grid;place-items:center;margin-bottom:16px}
+.ic svg{width:26px;height:26px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:15.5px}
+.card.hl{background:linear-gradient(150deg,var(--g),#16a34a);color:#fff;border:0;grid-column:span 2;display:flex;flex-direction:column;justify-content:center}
+.card.hl .ic{background:rgba(255,255,255,.22);color:#fff}
+.card.hl p{color:rgba(255,255,255,.9);max-width:520px}
+
+/* split */
+.split{background:var(--g-bg)}
+.split .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.split h2{font-size:clamp(28px,3.6vw,40px);line-height:1.25;margin-bottom:14px;letter-spacing:-.5px}
+.split p{color:var(--mut);font-size:17.5px;margin-bottom:22px}
+.ticks{list-style:none;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;font-weight:500}
+.ticks svg{flex:none;width:24px;height:24px;color:#fff;background:var(--g);border-radius:50%;padding:5px;margin-top:2px}
+.chat{background:#fff;border-radius:26px;padding:20px;box-shadow:0 30px 60px rgba(21,128,61,.14);display:grid;gap:11px;border:1px solid var(--line)}
+.chat .top{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.chat .top .av{width:44px;height:44px;--c:linear-gradient(135deg,#86efac,#16a34a)}
+.chat .top b{display:block;line-height:1.2}.chat .top small{color:var(--g-d)}
+.m{max-width:78%;padding:11px 16px;border-radius:18px;font-size:15.5px;line-height:1.5}
+.m.in{background:#eef3f0;border-bottom-left-radius:5px}
+.m.out{background:var(--g);color:#fff;border-bottom-right-radius:5px;justify-self:end}
+.call{display:flex;align-items:center;gap:10px;background:var(--g-bg);border-radius:14px;padding:11px 14px;font-size:14.5px;color:var(--g-d);font-weight:600}
+.call svg{width:20px;height:20px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{position:relative;padding:28px 26px 26px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:24px;width:38px;height:38px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:0 8px 18px rgba(34,197,94,.4)}
+.step h3{margin:6px 0 6px;font-size:19px}.step p{color:var(--mut);font-size:15.5px}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+details{border:1px solid var(--line);border-radius:16px;padding:0 22px;background:#fff}
+details[open]{border-color:var(--g-l);background:var(--g-bg)}
+summary{cursor:pointer;list-style:none;font-weight:600;padding:18px 0;display:flex;justify-content:space-between;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;color:var(--g);line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);padding-bottom:18px}
+
+/* final cta */
+.final{padding:0 0 90px}
+.box{background:linear-gradient(135deg,#16a34a,var(--g) 55%,var(--g-l));border-radius:34px;padding:68px 30px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.box::before,.box::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+.box::before{width:340px;height:340px;left:-90px;top:-130px}.box::after{width:260px;height:260px;right:-60px;bottom:-110px}
+.box>*{position:relative}
+.box h2{font-size:clamp(30px,4.4vw,46px);line-height:1.2;margin-bottom:12px}
+.box p{opacity:.92;font-size:18px;max-width:540px;margin:0 auto 28px}
+
+footer{border-top:1px solid var(--line);padding:46px 0 34px;color:var(--mut);font-size:14.5px}
+.ft{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;align-items:center}
+.ft nav{display:flex;gap:22px;flex-wrap:wrap}
+.ft nav a:hover{color:var(--g-d)}
+.copy{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);text-align:center}
+
+@media (max-width:960px){
+  .links{display:none}
+  .hero{padding:44px 0 60px}
+  .hero .wrap,.split .wrap{grid-template-columns:1fr;gap:40px}
+  .stage{min-height:0}.c1{left:0}.c2{right:0}
+  .grid,.steps{grid-template-columns:repeat(2,1fr)}
+  .card.hl{grid-column:span 2}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  section{padding:64px 0}
+}
+@media (max-width:620px){
+  .grid,.steps{grid-template-columns:1fr}.card.hl{grid-column:auto}
+  .steps{gap:34px}
+  .c1,.c3{display:none}
+  .btn{padding:13px 22px}.cta .btn{flex:1 1 100%;justify-content:center}
+  .nav .btn{padding:9px 16px;font-size:14px}
+  .lead{font-size:17px}
+}
+
+/* language toggle */
+.navr{display:flex;align-items:center;gap:12px}
+.lang{display:flex;background:var(--g-bg);border:1px solid var(--g-2);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;font-family:inherit;font-weight:600;font-size:13.5px;color:var(--mut);padding:5px 13px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.lang button[aria-pressed=true]{background:var(--g);color:#fff;box-shadow:0 4px 10px rgba(34,197,94,.35)}
+
+/* app showcase */
+.tabs{display:flex;gap:10px;overflow-x:auto;justify-content:safe center;padding:4px 2px 12px;margin-bottom:30px;scrollbar-width:none}
+.tabs button{flex:none;border:1px solid var(--line);background:#fff;font-family:inherit;font-weight:600;font-size:15.5px;color:var(--mut);padding:9px 20px;border-radius:999px;cursor:pointer;transition:all .15s}
+.tabs button:hover{border-color:var(--g-l);color:var(--g-d)}
+.tabs button.on{background:var(--g);border-color:var(--g);color:#fff;box-shadow:0 8px 18px rgba(34,197,94,.3)}
+.sc{display:grid;grid-template-columns:auto 1fr;gap:80px;align-items:center;max-width:940px;margin:0 auto}
+.pane{display:none;height:100%;flex-direction:column;position:relative}
+.pane.on{display:flex;animation:pin .35s ease}
+@keyframes pin{from{opacity:0;transform:scale(.97)}}
+.dt{display:none}.dt.on{display:block}
+.dt h3{font-size:30px;line-height:1.25;letter-spacing:-.4px;margin-bottom:10px}
+.dt>p{color:var(--mut);font-size:18px;margin-bottom:22px}
+.dt .ticks li::before{content:"\2713";flex:none;width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+.ph small{display:block}
+/* reels */
+.rl{justify-content:space-between;color:#fff;padding:18px 14px;background:linear-gradient(170deg,#14532d,#16a34a 45%,#052e16)}
+.tp{font-weight:700;font-size:18px;text-align:center}
+.rail{position:absolute;right:10px;bottom:118px;display:grid;gap:14px;text-align:center;font-size:10.5px}
+.rail u{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);font-size:18px;text-decoration:none;margin:0 auto 2px}
+.cap{padding-right:56px}.cap p{font-size:13px;margin:8px 0 3px}.cap small{font-size:11px;opacity:.85}
+.cap em{font-style:normal;border:1px solid #fff;border-radius:999px;font-size:11px;padding:1px 10px;margin-left:8px}
+/* stories */
+.sty{background:linear-gradient(160deg,#4ade80,#15803d);color:#fff;padding:16px 14px;justify-content:space-between}
+.bars{display:flex;gap:4px;margin-bottom:12px}.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35)}.bars .f{background:#fff}
+.sty small{color:rgba(255,255,255,.85)}
+.big{font-size:25px;font-weight:700;text-align:center;line-height:1.45;margin:auto 0}
+.rep{display:flex;gap:10px;align-items:center}.rep span{flex:1;border:1px solid rgba(255,255,255,.75);border-radius:999px;padding:9px 16px;font-size:13px}.rep u{text-decoration:none;font-size:22px}
+/* chat */
+.cht{background:#f4f7f5}
+.ch{display:flex;align-items:center;gap:9px;background:#fff;padding:16px 12px 10px;border-bottom:1px solid var(--line)}
+.ch b{display:block;font-size:13px;line-height:1.2}.ch small{font-size:10.5px;color:var(--g-d)}.ch span{margin-left:auto;font-size:15px;letter-spacing:5px}
+.mb{flex:1;display:grid;align-content:start;gap:8px;padding:14px 12px}
+.cht .m{font-size:13px;padding:8px 13px}
+.inp{display:flex;gap:8px;align-items:center;background:#fff;padding:10px 12px 16px}.inp span{flex:1;background:#eef3f0;border-radius:999px;padding:8px 14px;font-size:12.5px;color:var(--mut)}.inp u{text-decoration:none}
+/* marketplace */
+.mk{background:#f4f7f5;padding:16px 12px}
+.srch{background:#fff;border-radius:999px;padding:9px 14px;font-size:12.5px;color:var(--mut)}
+.cats{display:flex;gap:6px;margin:10px 0}.cats b{font-size:11.5px;font-weight:600;background:#fff;border:1px solid var(--line);padding:3px 12px;border-radius:999px}.cats .on{background:var(--g);color:#fff;border-color:var(--g)}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.li{background:#fff;border-radius:12px;padding:6px 6px 9px;font-size:11px;color:var(--mut)}
+.li i{display:block;height:86px;border-radius:9px;background:var(--c);margin-bottom:6px}.li b{display:block;color:var(--ink);font-size:13.5px}
+/* groups + events */
+.gp,.ev{background:#f4f7f5}
+.cov{height:110px;background:linear-gradient(120deg,#16a34a,#86efac)}
+.gi{background:#fff;padding:12px 14px}.gi b{font-size:16px;display:block}.gi small{font-size:11.5px;color:var(--mut)}
+.bt{display:flex;gap:8px;margin-top:10px}
+.bt em{font-style:normal;flex:1;text-align:center;background:var(--g);color:#fff;border-radius:9px;padding:6px;font-size:12.5px;font-weight:600}.bt .o{background:var(--g-2);color:var(--g-d)}
+.gp .post p{font-size:12.5px;margin-top:8px}
+.evb{display:flex;gap:12px;background:#fff;padding:14px}
+.dt2{flex:none;width:52px;height:56px;border-radius:12px;background:var(--g-2);color:var(--g-d);text-align:center;font-size:11px;line-height:1.2;padding-top:7px;font-weight:600}.dt2 b{display:block;font-size:20px}
+.evb h4{font-size:15px;line-height:1.3}.evb small{font-size:11.5px;color:var(--mut)}
+.ev .bt{margin:0;background:#fff;padding:0 14px 14px}
+.gst{display:flex;align-items:center;gap:10px;padding:14px;font-size:12px;color:var(--mut)}.gst span{display:flex}.gst .av{border:2px solid #f4f7f5;margin-left:-8px}.gst .av:first-child{margin:0}
+@media (max-width:960px){.sc{grid-template-columns:1fr;gap:36px}.dt{max-width:520px;margin:0 auto}}
+@media (max-width:620px){.navr{gap:8px}.lang button{padding:5px 9px;font-size:12.5px}}
+@media (max-width:430px){.nav .btn svg{display:none}.logo{font-size:19px}.logo i{width:32px;height:32px}}
+</style>
+</head>
+<body>
+
+<div class="notice">Zapzop এখনো Google Play Store-এ নেই — সরাসরি এখান থেকে ডাউনলোড করুন। <a href="https://zapzop.asf.run/app/zapzop.apk" download>APK ডাউনলোড</a></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Zapzop হোম">
+      <i><svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5 1 4 14h6l-1.5 9L20 9h-6.5z"/></svg></i>Zapzop
+    </a>
+    <nav class="links" aria-label="প্রধান মেনু">
+      <a href="#features">ফিচার</a><a href="#chat">চ্যাট ও কল</a><a href="#install">ইনস্টল</a><a href="#faq">প্রশ্নোত্তর</a>
+    </nav>
+    <div class="navr">
+    <div class="lang" role="group" aria-label="ভাষা / Language"><button type="button" data-l="bn" aria-pressed="true">বাংলা</button><button type="button" data-l="en" aria-pressed="false">English</button></div>
+    <a class="btn sm" href="https://zapzop.asf.run/app/zapzop.apk" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>ডাউনলোড
+    </a></div>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><b>নতুন</b> Android অ্যাপ এখন ডাউনলোডের জন্য প্রস্তুত</span>
+      <h1>বন্ধু, পরিবার আর কমিউনিটি — সব <span>Zapzop</span>-এ</h1>
+      <p class="lead">পোস্ট, স্টোরি, রিলস, চ্যাট, গ্রুপ, পেজ, ইভেন্ট আর মার্কেটপ্লেস। প্রিয় মানুষদের সাথে সংযুক্ত থাকার সবকিছু এক অ্যাপে।</p>
+      <div class="cta">
+        <a class="btn" href="https://zapzop.asf.run/app/zapzop.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Android অ্যাপ ডাউনলোড (APK)
+        </a>
+        <a class="btn ghost" href="#features">ফিচার দেখুন</a>
+      </div>
+      <div class="meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>সম্পূর্ণ ফ্রি</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Android ডিভাইসের জন্য</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>এক মিনিটে ইনস্টল</span>
+      </div>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="phone"><div class="screen">
+        <div class="sb">Zapzop<div><u></u><u></u></div></div>
+        <div class="stories">
+          <div class="st"><i style="--c:#bbf7d0"></i>আপনার</div>
+          <div class="st"><i style="--c:#86efac"></i>রিয়া</div>
+          <div class="st"><i style="--c:#4ade80"></i>সাকিব</div>
+          <div class="st"><i style="--c:#a7f3d0"></i>নুসরাত</div>
+          <div class="st"><i style="--c:#6ee7b7"></i>তানভীর</div>
+        </div>
+        <div class="post">
+          <div class="ph"><div class="av" style="--c:#4ade80"></div><div><b>রিয়া আহমেদ</b><small>এইমাত্র · বন্ধুরা</small></div></div>
+          <div class="img"></div>
+          <div class="rx"><span>👍 লাইক</span><span>💬 কমেন্ট</span><span>↗ শেয়ার</span></div>
+        </div>
+        <div class="post"><div class="ph"><div class="av" style="--c:#86efac"></div><div><b>সাকিব হাসান</b><small>১০ মিনিট আগে</small></div></div></div>
+        <div class="tab"><u></u><u></u><u></u><u></u><u></u></div>
+      </div></div>
+      <div class="chip c1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12Z"/></svg></i><div>নতুন মেসেজ<small>রিয়া: দেখা হচ্ছে কাল!</small></div></div>
+      <div class="chip c2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9Z"/></svg></i><div>১২০ জন লাইক দিয়েছে<small>আপনার নতুন ছবিতে</small></div></div>
+      <div class="chip c3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></i><div>ইভেন্ট আগামীকাল<small>বন্ধুদের মিলনমেলা</small></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="wrap">
+    <div><b>১৫+</b><span>সোশ্যাল ফিচার</span></div>
+    <div><b>লাইভ</b><span>ভিডিও ও চ্যাট</span></div>
+    <div><b>২৪/৭</b><span>নোটিফিকেশন</span></div>
+    <div><b>১০০%</b><span>ফ্রি ব্যবহার</span></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head">
+      <h2>একটি অ্যাপে সবকিছু</h2>
+      <p>নিজের মতো করে শেয়ার করুন, খুঁজে নিন নতুন মানুষ, আর গড়ে তুলুন নিজের কমিউনিটি।</p>
+    </div>
+    <div class="grid">
+      <div class="card hl"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 10h16M9 10v9"/></svg></div><h3>নিউজ ফিড</h3><p>বন্ধু, পেজ আর গ্রুপের সব নতুন পোস্ট এক জায়গায়। লেখা, ছবি, ভিডিও বা লিংক — যা খুশি শেয়ার করুন, রিঅ্যাক্ট দিন, কমেন্ট করুন।</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></div><h3>স্টোরি</h3><p>ছবি বা ভিডিও দিয়ে ২৪ ঘণ্টার স্টোরি দিন, যা নিজে থেকেই মুছে যায়।</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg></div><h3>রিলস</h3><p>ছোট ভিডিও বানান, দেখুন আর শেয়ার করুন। স্ক্রল করলেই নতুন ভিডিও।</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12Z"/></svg></div><h3>মেসেঞ্জার</h3><p>এক-এক বা গ্রুপ চ্যাট, ভয়েস মেসেজ, ছবি আর ফাইল পাঠান।</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></div><h3>ভয়েস ও ভিডিও কল</h3><p>পরিষ্কার সাউন্ডে বন্ধু বা পরিবারের সাথে সরাসরি কথা বলুন।</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 6.5 4.5"/></svg></div><h3>গ্রুপ</h3><p>আগ্রহ, এলাকা বা পড়ালেখা নিয়ে গ্রুপ খুলুন। পাবলিক বা প্রাইভেট, আপনার ইচ্ছা।</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-1.5 4L16 12H5"/></svg></div><h3>পেজ</h3><p>ব্যবসা, ব্র্যান্ড বা ক্রিয়েটর হিসেবে পেজ খুলে ফলোয়ার বাড়ান।</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.5 11a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7L4 8ZM8 8a4 4 0 0 1 8 0"/></svg></div><h3>মার্কেটপ্লেস</h3><p>আশেপাশের মানুষের কাছে নতুন বা পুরনো জিনিস কিনুন ও বিক্রি করুন।</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div><h3>ইভেন্ট</h3><p>জন্মদিন, মিটআপ বা অনুষ্ঠান তৈরি করুন, আমন্ত্রণ জানান, রিমাইন্ডার পান।</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4M3.5 3.5a12 12 0 0 0 0 17M20.5 3.5a12 12 0 0 1 0 17"/></svg></div><h3>লাইভ ভিডিও</h3><p>সরাসরি সম্প্রচারে সবার সাথে মুহূর্ত ভাগ করুন। দর্শকরা কমেন্টে যোগ দেবে।</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M18 8v6M15 11h6"/></svg></div><h3>বন্ধু ও ফলো</h3><p>পরিচিতদের খুঁজুন, বন্ধুত্বের অনুরোধ পাঠান, পছন্দের মানুষকে ফলো করুন।</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4ZM10 21a2 2 0 0 0 4 0"/></svg></div><h3>নোটিফিকেশন</h3><p>লাইক, কমেন্ট, মেসেজ আর ইভেন্ট — কোনো আপডেট মিস করবেন না।</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 9"/></svg></div><h3>ফটো অ্যালবাম</h3><p>স্মৃতি সাজিয়ে রাখুন অ্যালবামে, ট্যাগ করুন বন্ধুদের।</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></div><h3>সেভ করা পোস্ট</h3><p>পছন্দের পোস্ট বা ভিডিও সেভ করে পরে দেখুন।</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>প্রাইভেসি ও নিরাপত্তা</h3><p>কে কী দেখবে আপনিই ঠিক করুন। ব্লক, রিপোর্ট ও অ্যাকাউন্ট সুরক্ষার কন্ট্রোল হাতের মুঠোয়।</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="split" id="chat">
+  <div class="wrap">
+    <div>
+      <h2>কথা বলুন যেভাবে ইচ্ছা</h2>
+      <p>টেক্সট, ভয়েস বা ভিডিও — Zapzop-এ বন্ধুদের সাথে কথা বলা সবসময় সহজ।</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>এক-এক ও গ্রুপ চ্যাট</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>ভয়েস মেসেজ, ছবি, ভিডিও ও ফাইল</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>এইচডি ভয়েস ও ভিডিও কল</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>মেসেজে রিঅ্যাকশন ও রিপ্লাই</li>
+      </ul>
+    </div>
+    <div class="chat" aria-hidden="true">
+      <div class="top"><div class="av"></div><div><b>রিয়া আহমেদ</b><small>● অনলাইনে আছে</small></div></div>
+      <div class="m in">হাই! কাল ইভেন্টে আসছ তো? 🎉</div>
+      <div class="m out">অবশ্যই! আমি সবাইকে নিয়ে আসছি।</div>
+      <div class="m in">দারুণ! ছবিগুলো গ্রুপে দিয়ে দিও।</div>
+      <div class="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>ভিডিও কল · ১২ মিনিট</div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase">
+  <div class="wrap">
+    <div class="head">
+      <h2>প্রতিটি ফিচার, ফুল-স্ক্রিন অ্যাপে</h2>
+      <p>একটি ট্যাব বেছে নিন আর দেখুন অ্যাপের ভেতরটা কেমন।</p>
+    </div>
+    <div class="tabs" role="tablist"><button type="button" role="tab" data-t="0" class="on" aria-selected="true">রিলস</button><button type="button" role="tab" data-t="1" aria-selected="false">স্টোরি</button><button type="button" role="tab" data-t="2" aria-selected="false">চ্যাট</button><button type="button" role="tab" data-t="3" aria-selected="false">মার্কেটপ্লেস</button><button type="button" role="tab" data-t="4" aria-selected="false">গ্রুপ</button><button type="button" role="tab" data-t="5" aria-selected="false">ইভেন্ট</button></div>
+    <div class="sc">
+      <div class="phone" aria-hidden="true"><div class="screen"><div class="pane on rl"><div class="tp">রিলস</div><div class="rail"><div><u>♥</u>১২ হাজার</div><div><u>💬</u>৮৪০</div><div><u>↗</u>শেয়ার</div></div><div class="cap"><div class="ph"><div class="av" style="--c:#86efac"></div><b>নুসরাত জাহান</b><em>ফলো</em></div><p>কক্সবাজারের সূর্যাস্ত 🌅</p><small>♪ অরিজিনাল অডিও</small></div></div>
+<div class="pane sty"><div><div class="bars"><i class="f"></i><i class="f"></i><i></i><i></i></div><div class="ph"><div class="av" style="--c:#bbf7d0"></div><div><b>সাকিব হাসান</b><small>২ ঘণ্টা আগে</small></div></div></div><div class="big">আজকের চা-আড্ডা ☕<br>কে কে আসছো?</div><div class="rep"><span>উত্তর দিন…</span><u>♥</u></div></div>
+<div class="pane cht"><div class="ch"><div class="av" style="--c:#4ade80"></div><div><b>রিয়া আহমেদ</b><small>অনলাইনে আছে</small></div><span>📞📹</span></div><div class="mb"><div class="m in">কাল দেখা হচ্ছে তো?</div><div class="m out">হ্যাঁ, বিকেল ৫টায়!</div><div class="m in">▶ ▁▃▅▂▆▃▁▂▅ ০:১৪</div><div class="m out">👍</div></div><div class="inp"><span>মেসেজ লিখুন…</span><u>🎤</u></div></div>
+<div class="pane mk"><div class="srch">🔍 মার্কেটপ্লেসে খুঁজুন</div><div class="cats"><b class="on">সব</b><b>গাড়ি</b><b>ফোন</b><b>বাসা</b></div><div class="pg"><div class="li"><i style="--c:#86efac"></i><b>৳ ১২,৫০০</b>স্মার্টফোন · ধানমন্ডি</div><div class="li"><i style="--c:#6ee7b7"></i><b>৳ ৮,০০০</b>সাইকেল · মিরপুর</div><div class="li"><i style="--c:#bbf7d0"></i><b>৳ ১৮,০০০</b>সোফা সেট · উত্তরা</div><div class="li"><i style="--c:#4ade80"></i><b>৳ ৩৫,০০০</b>ল্যাপটপ · গুলশান</div></div></div>
+<div class="pane gp"><div class="cov"></div><div class="gi"><b>ঢাকা ফটোগ্রাফার্স</b><small>পাবলিক গ্রুপ · ২৪ হাজার সদস্য</small><div class="bt"><em>যোগ দিন</em><em class="o">শেয়ার</em></div></div><div class="post"><div class="ph"><div class="av" style="--c:#4ade80"></div><div><b>তানভীর রহমান</b><small>অ্যাডমিন · ১ ঘণ্টা আগে</small></div></div><p>এই সপ্তাহের থিম: বৃষ্টির দিন 🌧️ আপনার সেরা ছবিটা দিন!</p><div class="img" style="height:110px"></div><div class="rx"><span>👍 লাইক</span><span>💬 কমেন্ট</span><span>↗ শেয়ার</span></div></div></div>
+<div class="pane ev"><div class="cov" style="height:150px;background:linear-gradient(120deg,#15803d,#4ade80)"></div><div class="evb"><div class="dt2"><b>১৫</b>ডিসেম্বর</div><div><h4>বন্ধুদের শীতের মিলনমেলা</h4><small>মঙ্গলবার, বিকেল ৫:০০ · ধানমন্ডি লেক</small></div></div><div class="bt"><em>যাব</em><em class="o">আগ্রহী</em></div><div class="gst"><span><div class="av" style="--c:#4ade80"></div><div class="av" style="--c:#86efac"></div><div class="av" style="--c:#bbf7d0"></div></span>রিয়া ও আরও ৪৮ জন যাচ্ছেন</div></div></div></div>
+      <div><div class="dt on"><h3>ফুল-স্ক্রিন রিলসে ছোট ভিডিওর মজা</h3><p>উপরে-নিচে স্ক্রল করলেই একের পর এক নতুন ভিডিও। নিজেও বানাতে পারবেন কয়েক ট্যাপে।</p><ul class="ticks"><li>লাইক, কমেন্ট ও শেয়ার ডান পাশেই</li><li>গান ও অডিও যোগ করুন</li><li>পছন্দের ক্রিয়েটরকে সরাসরি ফলো করুন</li></ul></div><div class="dt"><h3>২৪ ঘণ্টার স্টোরি</h3><p>ছবি, ভিডিও বা লেখা দিয়ে আজকের মুহূর্ত শেয়ার করুন। ২৪ ঘণ্টা পর নিজে থেকেই মুছে যাবে।</p><ul class="ticks"><li>কারা দেখতে পারবে তা নিজে ঠিক করুন</li><li>স্টোরি থেকেই বন্ধুকে সরাসরি রিপ্লাই</li><li>টেক্সট, স্টিকার ও ফিল্টার</li></ul></div><div class="dt"><h3>মেসেঞ্জারে প্রাণখোলা আড্ডা</h3><p>এক-এক বা গ্রুপে কথা বলুন। ভয়েস মেসেজ, ছবি, ফাইল আর কল সবই এক জায়গায়।</p><ul class="ticks"><li>ভয়েস ও ভিডিও কল এক ট্যাপে</li><li>মেসেজে রিঅ্যাকশন ও রিপ্লাই</li><li>কে অনলাইনে আছে তা দেখুন</li></ul></div><div class="dt"><h3>আশেপাশেই কেনাবেচা</h3><p>ছবি দিয়ে বিজ্ঞাপন দিন আর আপনার এলাকার ক্রেতা বা বিক্রেতার সাথে চ্যাটে কথা বলুন।</p><ul class="ticks"><li>ক্যাটেগরি ও এলাকা অনুযায়ী ফিল্টার</li><li>বিক্রেতার সাথে সরাসরি মেসেজ</li><li>পছন্দের আইটেম সেভ করে রাখুন</li></ul></div><div class="dt"><h3>গ্রুপে গড়ুন কমিউনিটি</h3><p>একই আগ্রহের মানুষদের নিয়ে গ্রুপ খুলুন। অ্যাডমিন হিসেবে নিয়ম, সদস্য আর পোস্ট নিয়ন্ত্রণ করুন।</p><ul class="ticks"><li>পাবলিক বা প্রাইভেট গ্রুপ</li><li>অ্যাডমিন ও মডারেটর টুল</li><li>যোগদানের অনুরোধ যাচাই করার সুবিধা</li></ul></div><div class="dt"><h3>কোনো অনুষ্ঠান আর ভুলবেন না</h3><p>অনুষ্ঠান তৈরি করে বন্ধুদের আমন্ত্রণ জানান, কে আসছে দেখুন আর সময়মতো রিমাইন্ডার পান।</p><ul class="ticks"><li>“যাব” বা “আগ্রহী” — এক ট্যাপে সাড়া</li><li>তারিখ, সময় ও লোকেশন এক জায়গায়</li><li>শুরুর আগে নিজে থেকেই রিমাইন্ডার</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="head">
+      <h2>তিন ধাপে Zapzop ইনস্টল করুন</h2>
+      <p>অ্যাপটি এখনো Google Play Store-এ নেই, তাই সরাসরি APK ফাইল ডাউনলোড করে ইনস্টল করতে হবে।</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>APK ডাউনলোড করুন</h3><p>নিচের বাটনে চাপ দিলেই Zapzop APK ফাইল আপনার ফোনে নামবে।</p></div>
+      <div class="step"><h3>ইনস্টলের অনুমতি দিন</h3><p>ফাইলটি খুললে ফোন অজানা উৎস থেকে ইনস্টলের অনুমতি চাইতে পারে। সেটিংস থেকে অনুমতি দিন।</p></div>
+      <div class="step"><h3>ইনস্টল করে শুরু করুন</h3><p>ইনস্টল শেষ হলে অ্যাপ খুলুন, অ্যাকাউন্ট খুলুন আর বন্ধুদের খুঁজে নিন।</p></div>
+    </div>
+    <div style="text-align:center;margin-top:44px">
+      <a class="btn" href="https://zapzop.asf.run/app/zapzop.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Zapzop APK ডাউনলোড করুন
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>সচরাচর প্রশ্ন</h2></div>
+    <div class="faq">
+      <details><summary>Zapzop কি ফ্রি?</summary><p>হ্যাঁ, অ্যাপ ডাউনলোড করা ও অ্যাকাউন্ট খোলা সম্পূর্ণ ফ্রি।</p></details>
+      <details><summary>অ্যাপ Play Store-এ নেই কেন? এটা কি নিরাপদ?</summary><p>আমরা এখনো Google Play Store-এ অ্যাপ প্রকাশ করিনি, তাই এই ওয়েবসাইট থেকেই সরাসরি APK দিচ্ছি। শুধু আমাদের অফিসিয়াল ওয়েবসাইট থেকেই ডাউনলোড করুন।</p></details>
+      <details><summary>কোন ডিভাইসে চলবে?</summary><p>বর্তমানে Android ফোনে চলবে। অন্য প্ল্যাটফর্মের সংস্করণ নিয়ে কাজ চলছে।</p></details>
+      <details><summary>ইনস্টলের সময় সতর্কবার্তা এলে কী করব?</summary><p>Play Store-এর বাইরে থেকে অ্যাপ ইনস্টলের সময় Android সাধারণত এমন বার্তা দেখায়। সেটিংস থেকে এই ফাইল ইনস্টলের অনুমতি দিন, তারপর আবার চেষ্টা করুন।</p></details>
+      <details><summary>আমার তথ্য কি সুরক্ষিত?</summary><p>আপনার পোস্ট কারা দেখবে, তা আপনিই নিয়ন্ত্রণ করতে পারেন। যে কাউকে ব্লক বা রিপোর্ট করার সুবিধাও আছে।</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <div class="box">
+      <h2>আজই Zapzop-এ যোগ দিন</h2>
+      <p>প্রিয় মানুষদের সাথে সংযুক্ত থাকার সহজ ও আধুনিক উপায়।</p>
+      <a class="btn white" href="https://zapzop.asf.run/app/zapzop.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Android অ্যাপ ডাউনলোড
+      </a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <a href="#" class="logo" aria-label="Zapzop"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5 1 4 14h6l-1.5 9L20 9h-6.5z"/></svg></i>Zapzop</a>
+      <nav aria-label="ফুটার মেনু"><a href="#features">ফিচার</a><a href="#install">ইনস্টল</a><a href="#faq">প্রশ্নোত্তর</a><a href="#">প্রাইভেসি পলিসি</a><a href="#">শর্তাবলী</a></nav>
+    </div>
+    <div class="copy">© 2026 Zapzop. সর্বস্বত্ব সংরক্ষিত।</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+var tb=document.querySelectorAll('.tabs button'),pn=document.querySelectorAll('.pane'),dt=document.querySelectorAll('.dt');
+function go(i){tb.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});pn.forEach(function(p,k){p.classList.toggle('on',k===i)});dt.forEach(function(d,k){d.classList.toggle('on',k===i)})}
+tb.forEach(function(b,k){b.onclick=function(){go(k)}});
+var EN={"Zapzop এখনো Google Play Store-এ নেই — সরাসরি এখান থেকে ডাউনলোড করুন।": "Zapzop isn’t on Google Play yet — download it directly from here.", "APK ডাউনলোড": "Download APK", "ফিচার": "Features", "চ্যাট ও কল": "Chat & calls", "ইনস্টল": "Install", "প্রশ্নোত্তর": "FAQ", "ডাউনলোড": "Download", "নতুন": "New", "Android অ্যাপ এখন ডাউনলোডের জন্য প্রস্তুত": "The Android app is ready to download", "বন্ধু, পরিবার আর কমিউনিটি — সব": "Friends, family and community — all on", "-এ": "", "পোস্ট, স্টোরি, রিলস, চ্যাট, গ্রুপ, পেজ, ইভেন্ট আর মার্কেটপ্লেস। প্রিয় মানুষদের সাথে সংযুক্ত থাকার সবকিছু এক অ্যাপে।": "Posts, stories, reels, chat, groups, pages, events and a marketplace. Everything you need to stay close to the people you love, in one app.", "Android অ্যাপ ডাউনলোড (APK)": "Download Android app (APK)", "ফিচার দেখুন": "Explore features", "সম্পূর্ণ ফ্রি": "Completely free", "Android ডিভাইসের জন্য": "For Android devices", "এক মিনিটে ইনস্টল": "Installs in a minute", "আপনার": "You", "রিয়া": "Riya", "সাকিব": "Sakib", "নুসরাত": "Nusrat", "তানভীর": "Tanvir", "রিয়া আহমেদ": "Riya Ahmed", "এইমাত্র · বন্ধুরা": "Just now · Friends", "👍 লাইক": "👍 Like", "💬 কমেন্ট": "💬 Comment", "↗ শেয়ার": "↗ Share", "সাকিব হাসান": "Sakib Hasan", "১০ মিনিট আগে": "10 min ago", "নতুন মেসেজ": "New message", "রিয়া: দেখা হচ্ছে কাল!": "Riya: See you tomorrow!", "১২০ জন লাইক দিয়েছে": "120 people liked this", "আপনার নতুন ছবিতে": "on your new photo", "ইভেন্ট আগামীকাল": "Event tomorrow", "বন্ধুদের মিলনমেলা": "Friends meetup", "১৫+": "15+", "সোশ্যাল ফিচার": "Social features", "লাইভ": "Live", "ভিডিও ও চ্যাট": "Video & chat", "২৪/৭": "24/7", "নোটিফিকেশন": "Notifications", "১০০%": "100%", "ফ্রি ব্যবহার": "Free to use", "একটি অ্যাপে সবকিছু": "Everything in one app", "নিজের মতো করে শেয়ার করুন, খুঁজে নিন নতুন মানুষ, আর গড়ে তুলুন নিজের কমিউনিটি।": "Share your way, find new people and build your own community.", "নিউজ ফিড": "News feed", "বন্ধু, পেজ আর গ্রুপের সব নতুন পোস্ট এক জায়গায়। লেখা, ছবি, ভিডিও বা লিংক — যা খুশি শেয়ার করুন, রিঅ্যাক্ট দিন, কমেন্ট করুন।": "All the latest posts from friends, pages and groups in one place. Share text, photos, videos or links, then react and comment.", "স্টোরি": "Stories", "ছবি বা ভিডিও দিয়ে ২৪ ঘণ্টার স্টোরি দিন, যা নিজে থেকেই মুছে যায়।": "Share a photo or video story that disappears on its own after 24 hours.", "রিলস": "Reels", "ছোট ভিডিও বানান, দেখুন আর শেয়ার করুন। স্ক্রল করলেই নতুন ভিডিও।": "Create, watch and share short videos. Scroll for the next one.", "মেসেঞ্জার": "Messenger", "এক-এক বা গ্রুপ চ্যাট, ভয়েস মেসেজ, ছবি আর ফাইল পাঠান।": "One-to-one or group chats, voice messages, photos and files.", "ভয়েস ও ভিডিও কল": "Voice & video calls", "পরিষ্কার সাউন্ডে বন্ধু বা পরিবারের সাথে সরাসরি কথা বলুন।": "Talk to friends and family live with clear sound.", "গ্রুপ": "Groups", "আগ্রহ, এলাকা বা পড়ালেখা নিয়ে গ্রুপ খুলুন। পাবলিক বা প্রাইভেট, আপনার ইচ্ছা।": "Start a group around an interest, area or studies. Public or private, your choice.", "পেজ": "Pages", "ব্যবসা, ব্র্যান্ড বা ক্রিয়েটর হিসেবে পেজ খুলে ফলোয়ার বাড়ান।": "Open a page for your business, brand or creative work and grow your followers.", "মার্কেটপ্লেস": "Marketplace", "আশেপাশের মানুষের কাছে নতুন বা পুরনো জিনিস কিনুন ও বিক্রি করুন।": "Buy and sell new or used items with people nearby.", "ইভেন্ট": "Events", "জন্মদিন, মিটআপ বা অনুষ্ঠান তৈরি করুন, আমন্ত্রণ জানান, রিমাইন্ডার পান।": "Create birthdays, meetups or occasions, invite people and get reminders.", "লাইভ ভিডিও": "Live video", "সরাসরি সম্প্রচারে সবার সাথে মুহূর্ত ভাগ করুন। দর্শকরা কমেন্টে যোগ দেবে।": "Share moments with everyone in a live broadcast. Viewers join in through comments.", "বন্ধু ও ফলো": "Friends & follow", "পরিচিতদের খুঁজুন, বন্ধুত্বের অনুরোধ পাঠান, পছন্দের মানুষকে ফলো করুন।": "Find people you know, send friend requests and follow people you like.", "লাইক, কমেন্ট, মেসেজ আর ইভেন্ট — কোনো আপডেট মিস করবেন না।": "Likes, comments, messages and events — never miss an update.", "ফটো অ্যালবাম": "Photo albums", "স্মৃতি সাজিয়ে রাখুন অ্যালবামে, ট্যাগ করুন বন্ধুদের।": "Keep your memories in albums and tag your friends.", "সেভ করা পোস্ট": "Saved posts", "পছন্দের পোস্ট বা ভিডিও সেভ করে পরে দেখুন।": "Save posts and videos you like and watch them later.", "প্রাইভেসি ও নিরাপত্তা": "Privacy & safety", "কে কী দেখবে আপনিই ঠিক করুন। ব্লক, রিপোর্ট ও অ্যাকাউন্ট সুরক্ষার কন্ট্রোল হাতের মুঠোয়।": "You decide who sees what. Block, report and account-safety controls are always at hand.", "কথা বলুন যেভাবে ইচ্ছা": "Talk the way you like", "টেক্সট, ভয়েস বা ভিডিও — Zapzop-এ বন্ধুদের সাথে কথা বলা সবসময় সহজ।": "Text, voice or video — talking to friends on Zapzop is always easy.", "এক-এক ও গ্রুপ চ্যাট": "One-to-one and group chat", "ভয়েস মেসেজ, ছবি, ভিডিও ও ফাইল": "Voice messages, photos, videos and files", "এইচডি ভয়েস ও ভিডিও কল": "HD voice and video calls", "মেসেজে রিঅ্যাকশন ও রিপ্লাই": "Reactions and replies on messages", "● অনলাইনে আছে": "● Online", "হাই! কাল ইভেন্টে আসছ তো? 🎉": "Hi! Are you coming to the event tomorrow? 🎉", "অবশ্যই! আমি সবাইকে নিয়ে আসছি।": "Of course! I’m bringing everyone.", "দারুণ! ছবিগুলো গ্রুপে দিয়ে দিও।": "Great! Post the photos in the group.", "ভিডিও কল · ১২ মিনিট": "Video call · 12 min", "প্রতিটি ফিচার, ফুল-স্ক্রিন অ্যাপে": "Every feature, in a full-screen app", "একটি ট্যাব বেছে নিন আর দেখুন অ্যাপের ভেতরটা কেমন।": "Pick a tab to see what the app looks like inside.", "চ্যাট": "Chat", "১২ হাজার": "12K", "৮৪০": "840", "শেয়ার": "Share", "নুসরাত জাহান": "Nusrat Jahan", "ফলো": "Follow", "কক্সবাজারের সূর্যাস্ত 🌅": "Sunset at Cox’s Bazar 🌅", "♪ অরিজিনাল অডিও": "♪ Original audio", "২ ঘণ্টা আগে": "2 hours ago", "আজকের চা-আড্ডা ☕": "Today’s tea hangout ☕", "কে কে আসছো?": "Who’s coming?", "উত্তর দিন…": "Reply…", "অনলাইনে আছে": "Online", "কাল দেখা হচ্ছে তো?": "Are we meeting tomorrow?", "হ্যাঁ, বিকেল ৫টায়!": "Yes, at 5 PM!", "▶ ▁▃▅▂▆▃▁▂▅ ০:১৪": "▶ ▁▃▅▂▆▃▁▂▅ 0:14", "মেসেজ লিখুন…": "Type a message…", "🔍 মার্কেটপ্লেসে খুঁজুন": "🔍 Search Marketplace", "সব": "All", "গাড়ি": "Cars", "ফোন": "Phones", "বাসা": "Homes", "৳ ১২,৫০০": "৳ 12,500", "স্মার্টফোন · ধানমন্ডি": "Smartphone · Dhanmondi", "৳ ৮,০০০": "৳ 8,000", "সাইকেল · মিরপুর": "Bicycle · Mirpur", "৳ ১৮,০০০": "৳ 18,000", "সোফা সেট · উত্তরা": "Sofa set · Uttara", "৳ ৩৫,০০০": "৳ 35,000", "ল্যাপটপ · গুলশান": "Laptop · Gulshan", "ঢাকা ফটোগ্রাফার্স": "Dhaka Photographers", "পাবলিক গ্রুপ · ২৪ হাজার সদস্য": "Public group · 24K members", "যোগ দিন": "Join", "তানভীর রহমান": "Tanvir Rahman", "অ্যাডমিন · ১ ঘণ্টা আগে": "Admin · 1 hour ago", "এই সপ্তাহের থিম: বৃষ্টির দিন 🌧️ আপনার সেরা ছবিটা দিন!": "This week’s theme: rainy days 🌧️ Share your best shot!", "১৫": "15", "ডিসেম্বর": "Dec", "বন্ধুদের শীতের মিলনমেলা": "Winter friends meetup", "মঙ্গলবার, বিকেল ৫:০০ · ধানমন্ডি লেক": "Tuesday, 5:00 PM · Dhanmondi Lake", "যাব": "Going", "আগ্রহী": "Interested", "রিয়া ও আরও ৪৮ জন যাচ্ছেন": "Riya and 48 others are going", "ফুল-স্ক্রিন রিলসে ছোট ভিডিওর মজা": "Short videos, full-screen", "উপরে-নিচে স্ক্রল করলেই একের পর এক নতুন ভিডিও। নিজেও বানাতে পারবেন কয়েক ট্যাপে।": "Scroll up or down for one new video after another. Make your own in just a few taps.", "লাইক, কমেন্ট ও শেয়ার ডান পাশেই": "Like, comment and share on the right side", "গান ও অডিও যোগ করুন": "Add music and audio", "পছন্দের ক্রিয়েটরকে সরাসরি ফলো করুন": "Follow your favorite creators directly", "২৪ ঘণ্টার স্টোরি": "24-hour stories", "ছবি, ভিডিও বা লেখা দিয়ে আজকের মুহূর্ত শেয়ার করুন। ২৪ ঘণ্টা পর নিজে থেকেই মুছে যাবে।": "Share today’s moment with a photo, video or text. It disappears on its own after 24 hours.", "কারা দেখতে পারবে তা নিজে ঠিক করুন": "Choose who can see it", "স্টোরি থেকেই বন্ধুকে সরাসরি রিপ্লাই": "Reply straight to a friend from their story", "টেক্সট, স্টিকার ও ফিল্টার": "Text, stickers and filters", "মেসেঞ্জারে প্রাণখোলা আড্ডা": "Heartfelt chats on Messenger", "এক-এক বা গ্রুপে কথা বলুন। ভয়েস মেসেজ, ছবি, ফাইল আর কল সবই এক জায়গায়।": "Talk one-to-one or in groups. Voice messages, photos, files and calls, all in one place.", "ভয়েস ও ভিডিও কল এক ট্যাপে": "Voice and video calls in one tap", "কে অনলাইনে আছে তা দেখুন": "See who’s online", "আশেপাশেই কেনাবেচা": "Buy and sell nearby", "ছবি দিয়ে বিজ্ঞাপন দিন আর আপনার এলাকার ক্রেতা বা বিক্রেতার সাথে চ্যাটে কথা বলুন।": "Post an ad with photos and chat with buyers or sellers in your area.", "ক্যাটেগরি ও এলাকা অনুযায়ী ফিল্টার": "Filter by category and area", "বিক্রেতার সাথে সরাসরি মেসেজ": "Message the seller directly", "পছন্দের আইটেম সেভ করে রাখুন": "Save items you like", "গ্রুপে গড়ুন কমিউনিটি": "Build a community with groups", "একই আগ্রহের মানুষদের নিয়ে গ্রুপ খুলুন। অ্যাডমিন হিসেবে নিয়ম, সদস্য আর পোস্ট নিয়ন্ত্রণ করুন।": "Start a group for people who share an interest. As admin, manage the rules, members and posts.", "পাবলিক বা প্রাইভেট গ্রুপ": "Public or private groups", "অ্যাডমিন ও মডারেটর টুল": "Admin and moderator tools", "যোগদানের অনুরোধ যাচাই করার সুবিধা": "Review requests to join", "কোনো অনুষ্ঠান আর ভুলবেন না": "Never miss an occasion", "অনুষ্ঠান তৈরি করে বন্ধুদের আমন্ত্রণ জানান, কে আসছে দেখুন আর সময়মতো রিমাইন্ডার পান।": "Create an event, invite friends, see who’s coming and get a reminder on time.", "“যাব” বা “আগ্রহী” — এক ট্যাপে সাড়া": "“Going” or “Interested” — respond in one tap", "তারিখ, সময় ও লোকেশন এক জায়গায়": "Date, time and location in one place", "শুরুর আগে নিজে থেকেই রিমাইন্ডার": "Automatic reminder before it starts", "তিন ধাপে Zapzop ইনস্টল করুন": "Install Zapzop in three steps", "অ্যাপটি এখনো Google Play Store-এ নেই, তাই সরাসরি APK ফাইল ডাউনলোড করে ইনস্টল করতে হবে।": "The app isn’t on Google Play yet, so you install it by downloading the APK file directly.", "APK ডাউনলোড করুন": "Download the APK", "নিচের বাটনে চাপ দিলেই Zapzop APK ফাইল আপনার ফোনে নামবে।": "Tap the button below and the Zapzop APK will download to your phone.", "ইনস্টলের অনুমতি দিন": "Allow installation", "ফাইলটি খুললে ফোন অজানা উৎস থেকে ইনস্টলের অনুমতি চাইতে পারে। সেটিংস থেকে অনুমতি দিন।": "When you open the file, your phone may ask permission to install from unknown sources. Allow it in Settings.", "ইনস্টল করে শুরু করুন": "Install and get started", "ইনস্টল শেষ হলে অ্যাপ খুলুন, অ্যাকাউন্ট খুলুন আর বন্ধুদের খুঁজে নিন।": "Once installed, open the app, create an account and find your friends.", "Zapzop APK ডাউনলোড করুন": "Download Zapzop APK", "সচরাচর প্রশ্ন": "Frequently asked questions", "Zapzop কি ফ্রি?": "Is Zapzop free?", "হ্যাঁ, অ্যাপ ডাউনলোড করা ও অ্যাকাউন্ট খোলা সম্পূর্ণ ফ্রি।": "Yes. Downloading the app and creating an account are completely free.", "অ্যাপ Play Store-এ নেই কেন? এটা কি নিরাপদ?": "Why isn’t the app on Play Store? Is it safe?", "আমরা এখনো Google Play Store-এ অ্যাপ প্রকাশ করিনি, তাই এই ওয়েবসাইট থেকেই সরাসরি APK দিচ্ছি। শুধু আমাদের অফিসিয়াল ওয়েবসাইট থেকেই ডাউনলোড করুন।": "We haven’t published on Google Play yet, so we provide the APK directly from this website. Only download it from our official website.", "কোন ডিভাইসে চলবে?": "Which devices does it run on?", "বর্তমানে Android ফোনে চলবে। অন্য প্ল্যাটফর্মের সংস্করণ নিয়ে কাজ চলছে।": "It currently runs on Android phones. Versions for other platforms are in the works.", "ইনস্টলের সময় সতর্কবার্তা এলে কী করব?": "What if I see a warning while installing?", "Play Store-এর বাইরে থেকে অ্যাপ ইনস্টলের সময় Android সাধারণত এমন বার্তা দেখায়। সেটিংস থেকে এই ফাইল ইনস্টলের অনুমতি দিন, তারপর আবার চেষ্টা করুন।": "Android usually shows such a message when you install apps from outside Play Store. Allow installing this file in Settings, then try again.", "আমার তথ্য কি সুরক্ষিত?": "Is my data safe?", "আপনার পোস্ট কারা দেখবে, তা আপনিই নিয়ন্ত্রণ করতে পারেন। যে কাউকে ব্লক বা রিপোর্ট করার সুবিধাও আছে।": "You control who can see your posts. You can also block or report anyone.", "আজই Zapzop-এ যোগ দিন": "Join Zapzop today", "প্রিয় মানুষদের সাথে সংযুক্ত থাকার সহজ ও আধুনিক উপায়।": "A simple, modern way to stay connected with the people you love.", "Android অ্যাপ ডাউনলোড": "Download Android app", "প্রাইভেসি পলিসি": "Privacy policy", "শর্তাবলী": "Terms", "© 2026 Zapzop. সর্বস্বত্ব সংরক্ষিত।": "© 2026 Zapzop. All rights reserved.", "Zapzop — সবার সাথে সংযুক্ত থাকুন": "Zapzop — Stay connected with everyone", "Zapzop এ পোস্ট করুন, স্টোরি ও রিলস শেয়ার করুন, চ্যাট ও কল করুন, গ্রুপ, পেজ, ইভেন্ট ও মার্কেটপ্লেস ব্যবহার করুন — সব এক অ্যাপে।": "Post, share stories and reels, chat and call, and use groups, pages, events and a marketplace — all in one app.", "Zapzop হোম": "Zapzop home", "প্রধান মেনু": "Main menu", "ফুটার মেনু": "Footer menu"};
+var nodes=[],attrs=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){var t=n.nodeValue.trim();if(t&&Object.prototype.hasOwnProperty.call(EN,t))nodes.push([n,n.nodeValue,t])}
+document.querySelectorAll('[aria-label]').forEach(function(e){var a=e.getAttribute('aria-label');if(EN[a]!==undefined)attrs.push([e,a])});
+var md=document.querySelector('meta[name=description]'),T0=document.title,D0=md.content,lb=document.querySelectorAll('.lang button');
+function setLang(l){var en=l==='en';
+nodes.forEach(function(x){x[0].nodeValue=en?x[1].replace(x[2],function(){return EN[x[2]]}):x[1]});
+attrs.forEach(function(x){x[0].setAttribute('aria-label',en?EN[x[1]]:x[1])});
+document.title=en?EN[T0]:T0;md.content=en?EN[D0]:D0;
+document.documentElement.lang=en?'en':'bn';
+lb.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+try{localStorage.setItem('zz-lang',l)}catch(e){}}
+lb.forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+var saved=null;try{saved=localStorage.getItem('zz-lang')}catch(e){}
+if(saved==='en')setLang('en');
+})();
+</script>
+</body>
+</html>
